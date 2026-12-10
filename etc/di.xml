@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\SetUpConfirmationConfigInterface"
+                type="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\SetUpConfirmationConfig"/>
+    <preference for="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\ConfirmationSessionInterface"
+                type="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\Session\CustomerSessionConfirmation"/>
+    <preference for="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\ConfirmationLinkMailerInterface"
+                type="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\Mail\TransportConfirmationLinkMailer"/>
+    <preference for="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\AddressChangesInterface"
+                type="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\ResourceModel\AddressChangeStore"/>
+    <preference for="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\AddressChangeStoreInterface"
+                type="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\ResourceModel\AddressChangeStore"/>
+
+    <!-- Global, as every enrolment admission is: an area di.xml that names this argument would replace the list -->
+    <type name="Hryvinskyi\CustomerSignIn\Model\EnrolmentAdmissions">
+        <arguments>
+            <argument name="admissions" xsi:type="array">
+                <item name="set_up_confirmation" xsi:type="object">Hryvinskyi\CustomerSignInSetUpConfirmation\Model\SetUpHold</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- The session is read only when an enrolment is checked, never while the object graph is built -->
+    <type name="Hryvinskyi\CustomerSignInSetUpConfirmation\Model\Session\CustomerSessionConfirmation">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+</config>

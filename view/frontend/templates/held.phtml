@@ -1,0 +1,45 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The form that sends the customer a link to confirm their email address, under the reason they are held back
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInSetUpConfirmation\ViewModel\HeldForm;
+
+$form = $block->getData('held_view_model');
+if (!$form instanceof HeldForm) {
+    return;
+}
+$address = $form->getAddress();
+if ($address === null) {
+    return;
+}
+?>
+<form class="form customer-signin-set-up-confirmation"
+      method="post"
+      action="<?= $escaper->escapeUrl($form->getSendUrl()) ?>">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($form->getFormKey()) ?>"/>
+    <p>
+        <?= $escaper->escapeHtml(__(
+            'We will send a link to %1. Open it in this browser, then add your sign-in method.',
+            $address
+        )) ?>
+    </p>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" class="action primary">
+                <span>
+                    <?= $escaper->escapeHtml($form->wasLinkSent() ? __('Send a new link') : __('Send the link')) ?>
+                </span>
+            </button>
+        </div>
+    </div>
+</form>

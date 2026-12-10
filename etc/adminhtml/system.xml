@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="customer_sign_in">
+            <group id="set_up_confirmation" translate="label" sortOrder="15" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>First Second Step</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Confirm Email Before the First Second Step</label>
+                    <comment>A customer who has no passkey, authenticator app or phone yet opens a link sent to their email address, in the same browser, before they add one. Someone who knows only the password cannot set up the second step for the account.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="window" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Confirmation Window (minutes)</label>
+                    <comment>How long the link works, and how long the customer may add a method after opening it.</comment>
+                    <backend_model>Hryvinskyi\CustomerSignIn\Model\Config\Backend\NumberOfOneOrMore</backend_model>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="address_settle_hours" translate="label comment" type="text" sortOrder="25" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Pause After an Email Change (hours)</label>
+                    <comment>Gives the owner, who is told of the change at the old address, time to act before someone who knows only the password confirms a new address and sets up the second step. 0 turns the pause off.</comment>
+                    <backend_model>Hryvinskyi\CustomerSignIn\Model\Config\Backend\NumberOfZeroOrMore</backend_model>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="template" translate="label comment" type="select" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Confirmation Email Template</label>
+                    <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="sender_identity" translate="label" type="select" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

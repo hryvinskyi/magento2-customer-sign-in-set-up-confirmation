@@ -1,0 +1,12 @@
+{
+    "hryvinskyi_customer_sign_in_set_up_address_change": {
+        "column": {
+            "customer_id": true,
+            "changed_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_334B4578074FF951434512520BE14D77": true
+        }
+    }
+}

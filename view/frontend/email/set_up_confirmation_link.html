@@ -1,0 +1,34 @@
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!--@subject {{trans "Confirm your email address to set up your sign-in"}} @-->
+<!--@vars {
+"var customer_name":"Customer name",
+"var link_url":"Confirmation link",
+"var lifetime_minutes":"Minutes the link works"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<p>{{trans "Hello %name," name=$customer_name}}</p>
+<p>{{trans "You are setting up a second sign-in step for your account. Confirm that this email address is yours:"}}</p>
+<table class="button" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+        <td>
+            <table class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
+                <tr>
+                    <td align="center">
+                        <a href="{{var link_url}}" target="_blank">{{trans "Confirm my email address"}}</a>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<p>{{trans "Open the link in the browser where you asked for it. It works once, for %minutes minutes." minutes=$lifetime_minutes}}</p>
+<p>{{trans "The link does not sign you in. If you did not ask for it, change your password: someone may know it."}}</p>
+
+{{template config_path="design/email/footer_template"}}
