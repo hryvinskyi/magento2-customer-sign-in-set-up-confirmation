@@ -8,7 +8,7 @@
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
-    <template id="customer_sign_in_set_up_confirmation_link"
+    <template id="customer_sign_in_set_up_confirmation_template"
               label="Sign-in Set-up Confirmation Link"
               file="set_up_confirmation_link.html"
               type="html"

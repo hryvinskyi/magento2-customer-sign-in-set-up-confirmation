@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-16
+
+### Fixed
+- **Stores > Configuration > Customers > Sign-in Methods** opens again. With this package installed, the page failed
+  with `Email template is not defined.`: the **Confirmation Email Template** field looks for its default template under
+  the name of its configuration path, and the template was declared under another one. The template's identifier is now
+  `customer_sign_in_set_up_confirmation_template` (it was `customer_sign_in_set_up_confirmation_link`). Its label, file
+  and content are the same.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added

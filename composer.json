@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-customer-sign-in-set-up-confirmation",
     "description": "Customer sign-in suite: a customer with no second sign-in step confirms their email address by a link opened in the same browser before they add their first passkey, authenticator app or phone.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "authors": [
         {

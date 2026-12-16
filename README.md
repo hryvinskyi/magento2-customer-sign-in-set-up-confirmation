@@ -70,7 +70,7 @@ Then set **Confirm Email Before the First Second Step** to **Yes**. Verify on th
 | Enrolment admissions | Item `set_up_confirmation` in the `admissions` argument of `Hryvinskyi\CustomerSignIn\Model\EnrolmentAdmissions`, global `etc/di.xml`: `Model\SetUpHold`. |
 | Storefront route | Added to frontName `customersignin` before `Hryvinskyi_CustomerSignInFrontend`: `confirmation/send` (POST, form key), `confirmation/confirm` (GET, `token`). |
 | Layout | `customersignin_security_index`: `customer.signin.security.set_up_confirmation` in `customer.signin.security.held`. |
-| Email template | `customer_sign_in_set_up_confirmation_link`, label **Sign-in Set-up Confirmation Link**, file `set_up_confirmation_link.html`. |
+| Email template | `customer_sign_in_set_up_confirmation_template`, label **Sign-in Set-up Confirmation Link**, file `set_up_confirmation_link.html`. |
 | Rate-limit bucket | `customer_sign_in_set_up_link`: 3 links per customer, sliding hour. |
 | Verification codes | Purpose `customer_sign_in_set_up`, subject `<customer id>:<address>`, one entry, with a link token; it lives the confirmation window. |
 | Event observer | `hryvinskyi_customer_sign_in_set_up_address_change` on `customer_save_after_data_object`, global `etc/events.xml`: `Observer\RecordAddressChange`. |

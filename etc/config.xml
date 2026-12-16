@@ -14,7 +14,7 @@
                 <enabled>0</enabled>
                 <window>30</window>
                 <address_settle_hours>24</address_settle_hours>
-                <template>customer_sign_in_set_up_confirmation_link</template>
+                <template>customer_sign_in_set_up_confirmation_template</template>
                 <sender_identity>general</sender_identity>
             </set_up_confirmation>
         </customer_sign_in>
